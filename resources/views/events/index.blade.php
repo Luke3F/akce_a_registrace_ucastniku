@@ -5,6 +5,7 @@
 @section('content')
     <h1>Nadcházející akce</h1>
 
+    {{-- Filtr; GET, aby šel výsledek sdílet odkazem --}}
     <form method="GET" action="{{ route('events.index') }}" class="filters">
         <div class="field">
             <label for="month">Měsíc</label>
@@ -36,6 +37,7 @@
     @if ($events->isEmpty())
         <p class="empty">Žádné akce neodpovídají zadání.</p>
     @else
+        {{-- Mřížka karet akcí --}}
         <div class="event-grid">
             @foreach ($events as $event)
                 <x-event-card :event="$event" />

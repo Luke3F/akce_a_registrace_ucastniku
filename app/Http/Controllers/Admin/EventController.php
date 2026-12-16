@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\EventRequest;
 use App\Models\Event;
 
+/** Správa akcí (CRUD) v administraci. */
 class EventController extends Controller
 {
+    /** Stránkovaný seznam všech akcí včetně nepublikovaných. */
     public function index()
     {
         $events = Event::withCount('registrations')
@@ -19,6 +21,7 @@ class EventController extends Controller
 
     public function create()
     {
+        // Prázdný model, aby formulář mohl být společný s úpravou.
         return view('admin.events.create', ['event' => new Event(['capacity' => 10])]);
     }
 
@@ -29,6 +32,7 @@ class EventController extends Controller
         return redirect()->route('admin.events.show', $event)->with('status', 'Akce byla vytvořena.');
     }
 
+    /** Detail akce se seznamem registrovaných účastníků. */
     public function show(Event $event)
     {
         $event->loadCount('registrations');
@@ -49,6 +53,7 @@ class EventController extends Controller
         return redirect()->route('admin.events.show', $event)->with('status', 'Akce byla uložena.');
     }
 
+    /** Smaže akci; registrace odstraní databáze kaskádově. */
     public function destroy(Event $event)
     {
         $event->delete();

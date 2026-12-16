@@ -6,8 +6,10 @@ use App\Http\Requests\RegistrationRequest;
 use App\Models\Event;
 use Illuminate\Support\Facades\DB;
 
+/** Registrace návštěvníků na akce. */
 class RegistrationController extends Controller
 {
+    /** Uloží registraci, pokud je na akci ještě volné místo. */
     public function store(RegistrationRequest $request, Event $event)
     {
         abort_unless($event->isPubliclyVisible(), 404);

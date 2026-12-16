@@ -6,6 +6,7 @@ use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** Validace registračního formuláře. */
 class RegistrationRequest extends FormRequest
 {
     public function authorize(): bool
@@ -18,6 +19,7 @@ class RegistrationRequest extends FormRequest
         // Na neveřejnou nebo proběhlou akci se nelze registrovat – chovat se, jako by neexistovala.
         abort_unless($this->route('event')->isPubliclyVisible(), 404);
 
+        // Sjednotit e-mail, aby duplicitu neobešla velká písmena nebo mezery.
         $this->merge(['email' => mb_strtolower(trim((string) $this->input('email')))]);
     }
 
@@ -32,11 +34,13 @@ class RegistrationRequest extends FormRequest
                 'required',
                 'email:rfc',
                 'max:255',
+                // E-mail musí být jedinečný jen v rámci jedné akce.
                 Rule::unique('registrations', 'email')->where('event_id', $event->id),
             ],
         ];
     }
 
+    /** České názvy polí do chybových hlášek. */
     public function attributes(): array
     {
         return [

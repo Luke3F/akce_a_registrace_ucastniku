@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('location');
+            // Podle začátku a publikování se filtruje veřejný seznam, proto indexy.
             $table->dateTime('starts_at')->index();
             $table->unsignedInteger('capacity');
             $table->boolean('published')->default(false)->index();

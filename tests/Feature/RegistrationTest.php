@@ -7,6 +7,7 @@ use App\Models\Registration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Testy registrace: viditelnost akce, duplicita e-mailu a kapacita. */
 class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
@@ -60,6 +61,7 @@ class RegistrationTest extends TestCase
 
         $this->post(route('registrations.store', $event), [
             'name' => 'Jan Novák',
+            // Jiná velikost písmen a mezera navíc – stále stejný e-mail.
             'email' => 'JAN@example.com ',
         ])->assertSessionHasErrors('email');
 

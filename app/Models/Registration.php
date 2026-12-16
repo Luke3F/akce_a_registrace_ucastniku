@@ -7,11 +7,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Registrace účastníka na konkrétní akci. */
 class Registration extends Model
 {
     /** @use HasFactory<RegistrationFactory> */
     use HasFactory;
 
+    // Místo created_at/updated_at se ukládá jen registered_at.
     public $timestamps = false;
 
     protected $fillable = [

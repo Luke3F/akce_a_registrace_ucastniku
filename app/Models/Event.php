@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Akce, na kterou se mohou registrovat účastníci. */
 class Event extends Model
 {
     /** @use HasFactory<EventFactory> */
@@ -51,6 +52,7 @@ class Event extends Model
         }
     }
 
+    /** Filtr podle přesného názvu místa. */
     public function scopeAtLocation(Builder $query, ?string $location): void
     {
         if ($location !== null && $location !== '') {
@@ -58,16 +60,19 @@ class Event extends Model
         }
     }
 
+    /** Stejná podmínka jako scopePubliclyVisible, ale pro načtený model. */
     public function isPubliclyVisible(): bool
     {
         return $this->published && $this->starts_at->isFuture();
     }
 
+    /** Počet registrací; využije withCount/loadCount, jinak se dotáže databáze. */
     public function registeredCount(): int
     {
         return $this->registrations_count ?? $this->registrations()->count();
     }
 
+    /** Počet volných míst, nikdy ne záporný. */
     public function remainingCapacity(): int
     {
         return max(0, $this->capacity - $this->registeredCount());
@@ -78,6 +83,7 @@ class Event extends Model
         return $this->remainingCapacity() === 0;
     }
 
+    /** Registrovat se lze jen na viditelnou akci s volným místem. */
     public function isRegistrationOpen(): bool
     {
         return $this->isPubliclyVisible() && ! $this->isFull();

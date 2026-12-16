@@ -1,3 +1,4 @@
+{{-- Vlastní české stránkování --}}
 @if ($paginator->hasPages())
     <nav class="pagination" aria-label="Stránkování">
         @if ($paginator->onFirstPage())

@@ -1,3 +1,4 @@
+{{-- Společná pole formuláře pro vytvoření i úpravu akce --}}
 @csrf
 
 <div class="field">

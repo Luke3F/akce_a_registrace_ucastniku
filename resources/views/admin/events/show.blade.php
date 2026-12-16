@@ -12,6 +12,7 @@
                 <a href="{{ route('events.show', $event) }}" class="btn btn-secondary">Veřejný detail</a>
             @endif
             <a href="{{ route('admin.events.edit', $event) }}" class="btn btn-secondary">Upravit</a>
+            {{-- Mazání přes formulář s potvrzením --}}
             <form method="POST" action="{{ route('admin.events.destroy', $event) }}"
                   onsubmit="return confirm('Opravdu smazat akci včetně všech registrací?')">
                 @csrf
@@ -32,6 +33,7 @@
         <dd>{{ $event->registrations_count }} / {{ $event->capacity }} (zbývá {{ $event->remainingCapacity() }})</dd>
     </dl>
 
+    {{-- Seznam přihlášených účastníků --}}
     <h2>Registrace ({{ $registrations->count() }})</h2>
 
     @if ($registrations->isEmpty())

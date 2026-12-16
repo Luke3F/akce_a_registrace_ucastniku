@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Database\Seeder;
 
+/** Ukázková data pokrývající všechny stavy akcí. */
 class EventSeeder extends Seeder
 {
     public function run(): void

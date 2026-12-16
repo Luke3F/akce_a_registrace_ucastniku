@@ -5,8 +5,10 @@ namespace Tests\Unit;
 use App\Models\Event;
 use PHPUnit\Framework\TestCase;
 
+/** Testy výpočtu kapacity bez databáze. */
 class EventCapacityTest extends TestCase
 {
+    /** Akce s předem daným počtem registrací, bez dotazu do databáze. */
     private function event(int $capacity, int $registered): Event
     {
         $event = new Event(['capacity' => $capacity, 'published' => true]);

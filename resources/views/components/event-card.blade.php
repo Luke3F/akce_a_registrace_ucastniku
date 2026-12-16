@@ -1,3 +1,4 @@
+{{-- Karta akce ve veřejném seznamu --}}
 @props(['event'])
 
 @php

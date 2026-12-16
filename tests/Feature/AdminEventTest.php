@@ -7,10 +7,12 @@ use App\Models\Registration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Testy správy akcí a validace formuláře. */
 class AdminEventTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Platná data formuláře; jednotlivá pole lze přepsat. */
     private function validData(array $overrides = []): array
     {
         return array_merge([

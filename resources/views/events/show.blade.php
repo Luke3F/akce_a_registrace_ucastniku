@@ -23,6 +23,7 @@
         <section class="detail__form card">
             <h2>Registrace</h2>
 
+            {{-- Formulář se zobrazí, jen dokud jsou volná místa --}}
             @if ($event->isRegistrationOpen())
                 <form method="POST" action="{{ route('registrations.store', $event) }}" novalidate>
                     @csrf

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class EventFactory extends Factory
 {
+    /** Výchozí stav: publikovaná akce v příštích šesti měsících. */
     public function definition(): array
     {
         return [
@@ -22,11 +23,13 @@ class EventFactory extends Factory
         ];
     }
 
+    /** Nepublikovaná akce. */
     public function unpublished(): static
     {
         return $this->state(['published' => false]);
     }
 
+    /** Akce, která už proběhla. */
     public function past(): static
     {
         return $this->state(fn () => ['starts_at' => fake()->dateTimeBetween('-6 months', '-1 day')]);

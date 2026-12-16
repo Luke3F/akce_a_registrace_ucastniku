@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
 
+/** Validace formuláře pro vytvoření a úpravu akce. */
 class EventRequest extends FormRequest
 {
     public function authorize(): bool
@@ -14,6 +15,7 @@ class EventRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        // Nezaškrtnutý checkbox prohlížeč neodešle, proto se doplní false.
         $this->merge(['published' => $this->boolean('published')]);
     }
 
@@ -34,6 +36,7 @@ class EventRequest extends FormRequest
         ];
     }
 
+    /** České názvy polí do chybových hlášek. */
     public function attributes(): array
     {
         return [

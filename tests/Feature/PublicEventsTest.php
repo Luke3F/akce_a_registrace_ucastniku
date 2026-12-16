@@ -6,6 +6,7 @@ use App\Models\Event;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Testy veřejného seznamu, filtrů a detailu akce. */
 class PublicEventsTest extends TestCase
 {
     use RefreshDatabase;
